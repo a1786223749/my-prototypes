@@ -30,16 +30,27 @@ homepage: true
     </div>
     <div class="grid">
       {% for entry in site.data.registry.items %}
-      {% assign prototype_path = entry.key | prepend: '/' | append: '/' %}
+      {% assign prototype_dir = entry.prototype_dir | default: entry.key %}
+      {% assign prototype_path = prototype_dir | prepend: '/' | append: '/' | append: entry.prototype_anchor %}
       {% assign project_docs = site.pages | where: 'prototype_key', entry.key %}
       {% assign prds = project_docs | where: 'doc_type', 'prd' %}
       {% assign apis = project_docs | where: 'doc_type', 'api' %}
-      <article class="card">
-        <div class="card-top"><span class="card-icon icon-{{ forloop.index | modulo: 4 }}" aria-hidden="true">{% if forloop.index == 1 %}◈{% elsif forloop.index == 2 %}▦{% elsif forloop.index == 3 %}✳{% else %}⌘{% endif %}</span><span class="milestone">{{ entry.milestone | escape }}</span></div>
+      <article class="card{% if entry.status == 'doing' %} card-doing{% endif %}">
+        <div class="card-top">
+          <span class="card-icon icon-{{ forloop.index | modulo: 4 }}" aria-hidden="true">{% if forloop.index == 1 %}◈{% elsif forloop.index == 2 %}▦{% elsif forloop.index == 3 %}✳{% else %}⌘{% endif %}</span>
+          <div class="card-meta">
+            <span class="milestone">{{ entry.milestone | escape }}</span>
+            {% case entry.status %}
+              {% when 'doing' %}<span class="status status-doing">进行中</span>
+              {% when 'done' %}<span class="status status-done">已完成</span>
+              {% when 'deprecated' %}<span class="status status-deprecated">已废弃</span>
+            {% endcase %}
+          </div>
+        </div>
         <h3>{{ entry.title | escape }}</h3>
         <p>{{ entry.description | escape }}</p>
         <div class="card-actions">
-          <a class="action action-primary" href="{{ entry.prototype | default: prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型：{{ entry.title | escape }}（在新标签页打开）">
+          <a class="action action-primary" href="{{ prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型：{{ entry.title | escape }}（在新标签页打开）">
             <span class="action-icon" aria-hidden="true">↗</span><span>打开原型</span>
           </a>
           <div class="action-group">
