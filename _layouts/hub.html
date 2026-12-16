@@ -51,16 +51,22 @@
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 23px; }.card { display: flex; flex-direction: column; min-height: 227px; padding: 24px; border-color: #e7ebf3; border-radius: 14px; box-shadow: 0 5px 20px #35486608; transition: transform .18s, box-shadow .18s; }.card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #35486612; }.card-top { display: flex; justify-content: space-between; align-items: center; }.card-icon { display: grid; place-items: center; width: 43px; height: 43px; color: #5b76e0; background: #eef2ff; border-radius: 12px; font-size: 23px; }.icon-2 { color: #c08742; background: #fff6e9; }.icon-3 { color: #8b70d4; background: #f3efff; }.icon-0 { color: #3c9a8e; background: #eaf8f5; }.milestone { padding: 4px 9px; color: #8b98ac; background: #f5f7fa; border-radius: 6px; font-size: 10px; font-weight: 700; }.card h3 { margin: 17px 0 5px; font-size: 16px; line-height: 1.4; }.card p { flex: 1; margin: 0 0 18px; color: #8a97ab; font-size: 12px; }
     .milestone, .card p { color: #526079; }
     .guide-link { font-size: 13px; font-weight: 700; }
-    .card-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #e7ebf3; }
-    .action { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px solid; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1.35; text-decoration: none; }
-    .action-primary { flex-direction: row; align-items: center; justify-content: space-between; color: #fff; background: #365de4; border-color: #365de4; }
-    .action-primary:hover { background: #2546bd; border-color: #2546bd; }
-    .action-prd { color: #3c39a1; background: #f0efff; border-color: #c7c5f2; }
-    .action-prd:hover { background: #e3e1ff; }
-    .action-api { color: #0c6056; background: #eaf8f5; border-color: #acd9d0; }
-    .action-api:hover { background: #d9f1ec; }
-    .action-label { display: flex; justify-content: space-between; gap: 6px; }
-    .action-title { color: #526079; font-size: 12px; font-weight: 400; overflow-wrap: anywhere; }
+    .card-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #e7ebf3; }
+    .action-group { display: grid; align-content: start; gap: 7px; min-width: 0; }
+    .action { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 52px; padding: 9px 10px; border: 1px solid #d9e0ed; border-radius: 9px; color: #33415a; background: #fff; font-size: 12px; font-weight: 650; line-height: 1.35; text-align: left; text-decoration: none; }
+    a.action:hover { background: #f5f7fb; border-color: #aab7cc; }
+    .action-primary { align-self: start; color: #31518d; background: #edf3ff; border-color: #c9d8f1; }
+    a.action-primary:hover { color: #244477; background: #e3edff; border-color: #afc4e8; }
+    .action-prd { color: #4a477e; }
+    .action-api { color: #305d56; }
+    .action-empty { color: #59677b; background: #f5f7fa; border-color: #e2e7ef; }
+    .action-icon { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: #4b6394; background: #e8eef9; font-size: 10px; font-weight: 750; }
+    .action-prd .action-icon { color: #59578d; background: #eeedf8; }
+    .action-api .action-icon { color: #417167; background: #e8f2ef; font-size: 8px; }
+    .action-empty .action-icon { color: #7d899a; background: #e9edf2; }
+    .action-copy { display: grid; min-width: 0; gap: 2px; }
+    .action-label { display: block; }
+    .action-title { display: block; color: #5f6d81; font-size: 11px; font-weight: 400; overflow-wrap: anywhere; }
     @media (max-width: 720px) {
       .topbar { height: 68px; }
       .hero { min-height: auto; margin-top: 24px; padding: 28px 24px; }
@@ -68,6 +74,12 @@
       .projects { padding-top: 32px; }
       .grid { grid-template-columns: 1fr; }
       .card { min-height: 180px; }
+      .card-actions { gap: 6px; }
+      .action { justify-content: flex-start; gap: 6px; padding: 8px 6px; font-size: 11px; }
+      .action-icon { flex-basis: 23px; width: 23px; height: 23px; }
+    }
+    @media (max-width: 440px) {
+      .action { flex-direction: column; align-items: flex-start; min-height: 76px; }
     }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
     {% endif %}

@@ -34,22 +34,36 @@ homepage: true
       {% assign project_docs = site.pages | where: 'prototype_key', entry.key %}
       {% assign prds = project_docs | where: 'doc_type', 'prd' %}
       {% assign apis = project_docs | where: 'doc_type', 'api' %}
-      {% assign docs = prds | concat: apis %}
       <article class="card">
         <div class="card-top"><span class="card-icon icon-{{ forloop.index | modulo: 4 }}" aria-hidden="true">{% if forloop.index == 1 %}◈{% elsif forloop.index == 2 %}▦{% elsif forloop.index == 3 %}✳{% else %}⌘{% endif %}</span><span class="milestone">{{ entry.milestone | escape }}</span></div>
         <h3>{{ entry.title | escape }}</h3>
         <p>{{ entry.description | escape }}</p>
         <div class="card-actions">
           <a class="action action-primary" href="{{ entry.prototype | default: prototype_path | relative_url | escape }}" aria-label="打开原型：{{ entry.title | escape }}">
-            <span>打开原型</span><span aria-hidden="true">↗</span>
+            <span class="action-icon" aria-hidden="true">↗</span><span>打开原型</span>
           </a>
-          {% for doc in docs %}
-          {% assign doc_type = doc.doc_type | upcase %}
-          <a class="action action-{{ doc.doc_type }}" href="{{ doc.url | relative_url | escape }}">
-            <span class="action-label">打开 {{ doc_type }} 文档 <span aria-hidden="true">↗</span></span>
-            <span class="action-title">{{ doc.title | escape }}</span>
-          </a>
-          {% endfor %}
+          <div class="action-group">
+            {% if prds.size > 0 %}
+              {% for doc in prds %}
+              <a class="action action-prd" href="{{ doc.url | relative_url | escape }}" aria-label="打开 PRD 文档：{{ doc.title | escape }}">
+                <span class="action-icon" aria-hidden="true">文</span><span class="action-copy"><span class="action-label">打开 PRD 文档</span><span class="action-title">{{ doc.title | escape }}</span></span>
+              </a>
+              {% endfor %}
+            {% else %}
+              <span class="action action-empty"><span class="action-icon" aria-hidden="true">文</span><span class="action-copy"><span class="action-label">PRD 文档</span><span class="action-title">暂无文档</span></span></span>
+            {% endif %}
+          </div>
+          <div class="action-group">
+            {% if apis.size > 0 %}
+              {% for doc in apis %}
+              <a class="action action-api" href="{{ doc.url | relative_url | escape }}" aria-label="打开 API 文档：{{ doc.title | escape }}">
+                <span class="action-icon" aria-hidden="true">API</span><span class="action-copy"><span class="action-label">打开 API 文档</span><span class="action-title">{{ doc.title | escape }}</span></span>
+              </a>
+              {% endfor %}
+            {% else %}
+              <span class="action action-empty"><span class="action-icon" aria-hidden="true">API</span><span class="action-copy"><span class="action-label">API 文档</span><span class="action-title">暂无文档</span></span></span>
+            {% endif %}
+          </div>
         </div>
       </article>
       {% endfor %}
