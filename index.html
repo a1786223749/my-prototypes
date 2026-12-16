@@ -7,29 +7,25 @@ homepage: true
   <header class="topbar">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="原型管理平台首页">
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      <span>原型管理平台<small>PROTOTYPE HUB</small></span>
+      <span>原型管理平台</span>
     </a>
-    <span class="topbar-label"><span class="live-dot"></span>设计与协作空间</span>
   </header>
 
   <section class="hero" aria-labelledby="hero-title">
     <div>
-      <p class="eyebrow"><span></span> PROTOTYPE WORKSPACE</p>
-      <h1 id="hero-title">原型与文档工作台<span>。</span></h1>
+      <h1 id="hero-title">原型与文档工作台</h1>
       <p class="hero-description">按项目查看交互原型、产品需求和接口文档。</p>
       <a class="hero-link" href="#projects">浏览全部原型 <span aria-hidden="true">↓</span></a>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-window"><div class="art-top"><i></i><i></i><i></i><b></b></div><div class="art-body"><div class="art-side"><i></i><i></i><i></i><i></i></div><div class="art-content"><b></b><span></span><div><i></i><i></i></div><em></em><em></em></div></div></div>
-      <div class="art-float"><span>✦</span><div><b>从想法到体验</b><small>DESIGN IN PROGRESS</small></div></div>
       <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
     </div>
   </section>
 
   <section class="projects" id="projects" aria-labelledby="projects-title">
     <div class="section-heading">
-      <div><p class="section-kicker">PROJECT LIBRARY</p><h2 id="projects-title">原型项目 <span>{{ site.data.registry.items | size }}</span></h2><p>探索各项目的交互设计与配套文档</p></div>
-      <span class="section-note"><span></span>持续更新中</span>
+      <h2 id="projects-title">原型项目 <span>{{ site.data.registry.items | size }}</span></h2>
     </div>
     <div class="grid">
       {% for entry in site.data.registry.items %}
@@ -50,5 +46,4 @@ homepage: true
       {% endfor %}
     </div>
   </section>
-  <footer class="footer"><span>原型管理平台 <i></i> Prototype Hub</span><span>记录设计，共享灵感</span></footer>
 </div>
