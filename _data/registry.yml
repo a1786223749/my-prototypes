@@ -1,0 +1,18 @@
+items:
+  - key: ai-asset-library
+    title: 高密度知识资产
+    milestone: M9
+    description: 知识资产管理与第三方数字员工配置。
+    prototype: "/ai-asset-library/#page=agent-config"
+  - key: sandbox-management
+    title: 智能体沙箱 V2
+    milestone: M9
+    description: 全部沙箱、Skill 沙箱和智能体沙箱。此原型已废弃，仅保留查阅。
+  - key: knowledge-asset-binding
+    title: 数字员工绑定高密度知识
+    milestone: M10
+    description: 在数字员工与 AutoAgent 节点中绑定知识资产，并支持创作、问答和引用溯源。
+  - key: 2026m10-knowledge-asset-config
+    title: 知识资产绑定本体、Wiki
+    milestone: M10
+    description: 知识资产关联本体与 Wiki，以及从本体视图查看已绑定资产。

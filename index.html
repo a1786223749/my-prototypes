@@ -1,0 +1,23 @@
+---
+layout: hub
+title: 原型与文档中心
+---
+<h1>{{ page.title | escape }}</h1>
+<p class="intro">浏览交互原型；有配套 PRD 的项目也可以直接查看文档。</p>
+<div class="grid">
+  {% for entry in site.data.registry.items %}
+  {% assign prototype_path = entry.key | prepend: '/' | append: '/' %}
+  {% assign prd = site.pages | where: 'prototype_key', entry.key | first %}
+  <article class="card">
+    <span class="milestone">{{ entry.milestone | escape }}</span>
+    <h2>{{ entry.title | escape }}</h2>
+    <p>{{ entry.description | escape }}</p>
+    <div class="links">
+      <a href="{{ entry.prototype | default: prototype_path | relative_url | escape }}" aria-label="打开原型：{{ entry.title | escape }}">打开原型</a>
+      {% if prd %}
+      <a href="{{ prd.url | relative_url | escape }}" aria-label="查看 PRD：{{ prd.title | escape }}">查看 PRD</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
