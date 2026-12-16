@@ -39,7 +39,7 @@ homepage: true
         <h3>{{ entry.title | escape }}</h3>
         <p>{{ entry.description | escape }}</p>
         <div class="card-actions">
-          <a class="action action-primary" href="{{ entry.prototype | default: prototype_path | relative_url | escape }}" aria-label="打开原型：{{ entry.title | escape }}">
+          <a class="action action-primary" href="{{ entry.prototype | default: prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型：{{ entry.title | escape }}（在新标签页打开）">
             <span class="action-icon" aria-hidden="true">↗</span><span>打开原型</span>
           </a>
           <div class="action-group">
