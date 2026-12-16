@@ -5,3 +5,16 @@ markdown: kramdown
 exclude:
   - README.md
   - .obsidian
+defaults:
+  - scope:
+      path: prd
+      type: pages
+    values:
+      layout: hub
+      doc_type: prd
+  - scope:
+      path: api
+      type: pages
+    values:
+      layout: hub
+      doc_type: api

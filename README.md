@@ -1,5 +1,21 @@
 # 原型托管汇总
 
+## 添加配套文档
+
+在 `prd/` 或 `api/` 下新增 Markdown 文件。目录决定文档类型，中文文件名可以与原型目录不同。添加如下属性：
+
+```yaml
+---
+title: 数字员工知识资产检索配置
+prototype_key: knowledge-asset-binding
+permalink: /prd/knowledge-retrieval-settings.html
+---
+```
+
+`prototype_key` 对应 `_data/registry.yml` 中的原型 `key`。登记表内每个 `key` 唯一；多篇文档可以共用同一个 `prototype_key`，首页会在同一张卡片列出对应的 PRD 和 API 文档。每篇文档的 `permalink` 要独立，API 文档建议使用 `/api/<英文名>.html`。
+
+这是公开仓库。即使文档没有出现在首页，提交到仓库的文件也可公开访问。
+
 ## M9高密度知识资产
 
 原型链接：https://a1786223749.github.io/my-prototypes/ai-asset-library/#page=agent-config
