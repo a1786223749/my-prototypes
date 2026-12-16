@@ -7,13 +7,13 @@ exclude:
   - .obsidian
 defaults:
   - scope:
-      path: prd
+      path: "0-PRD"
       type: pages
     values:
       layout: hub
       doc_type: prd
   - scope:
-      path: api
+      path: "1-API"
       type: pages
     values:
       layout: hub
