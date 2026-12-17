@@ -18,10 +18,58 @@
     .card h2 { font-size: 1.125rem; margin: .2rem 0 .4rem; }
     .card p { margin: 0 0 .7rem; }
     .milestone { font-size: .75rem; }
-    .document { margin-top: 1.25rem; padding: clamp(1.1rem, 4vw, 2rem); }
-    .document h1 { margin-top: 0; }
-    .document img { max-width: 100%; height: auto; }
-    .document pre { overflow-x: auto; background: #f5f7fb; border: 1px solid #e7ebf3; border-radius: 8px; padding: 1rem; }
+    {% unless page.homepage %}
+    .doc-shell { max-width: 75rem; padding: clamp(1rem, 3.5vw, 3rem); }
+    .doc-bar { align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .doc-home, .doc-prototype { font-size: .875rem; font-weight: 650; text-decoration: none; }
+    .doc-home:hover { text-decoration: underline; }
+    .doc-prototype { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem .85rem; color: #31518d; background: #edf3ff; border: 1px solid #c9d8f1; border-radius: .55rem; }
+    .doc-prototype:hover { background: #e1ecff; }
+    .doc-grid { display: grid; gap: 1rem; align-items: start; }
+    .doc-grid.has-sidebar { grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); }
+    .doc-grid.has-sidebar .document { grid-column: 1; grid-row: 1; }
+    .doc-sidebar { display: grid; grid-column: 2; grid-row: 1; gap: 1rem; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; min-width: 0; }
+    .doc-sidebar[hidden], .doc-toc[hidden] { display: none; }
+    .document { min-width: 0; padding: clamp(1rem, 4vw, 2.75rem); box-shadow: 0 5px 22px #35486609; }
+    .doc-header { padding-bottom: 1.25rem; border-bottom: 1px solid #e7ebf3; }
+    .doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; color: #526079; font-size: .82rem; }
+    .doc-kind { display: inline-block; padding: .18rem .55rem; border-radius: .4rem; font-size: .72rem; font-weight: 750; white-space: nowrap; }
+    .doc-kind-prd { color: #543594; background: #f0e8ff; }
+    .doc-kind-api { color: #125f54; background: #ddf6ef; }
+    .doc-header h1 { margin: .75rem 0 0; font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.35; }
+    .doc-content { margin-top: 1.5rem; line-height: 1.8; overflow-wrap: anywhere; }
+    .doc-content > :first-child { margin-top: 0; }
+    .doc-content > :last-child { margin-bottom: 0; }
+    .doc-content h2 { margin: 2rem 0 .75rem; font-size: 1.3rem; }
+    .doc-content h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
+    .doc-content :is(h1, h2, h3, h4) { scroll-margin-top: 1rem; }
+    .doc-content ul, .doc-content ol { padding-inline-start: 1.5rem; }
+    .doc-content li + li { margin-top: .25rem; }
+    .doc-content img { max-width: 100%; height: auto; border-radius: .45rem; }
+    .doc-content pre { overflow-x: auto; padding: 1rem; border: 1px solid #e7ebf3; border-radius: .5rem; background: #f5f7fb; font-size: .875rem; overflow-wrap: normal; }
+    .doc-content :not(pre) > code { padding: .12em .3em; border-radius: .25rem; background: #f0f3f8; }
+    .doc-content blockquote { margin-inline: 0; padding: .25rem .9rem; border-inline-start: 3px solid #bdcceb; color: #526079; background: #f7f9fd; }
+    .doc-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9rem; }
+    .doc-content th, .doc-content td { padding: .55rem .75rem; border: 1px solid #dee5ef; text-align: left; }
+    .doc-content th { background: #f5f7fb; }
+    .doc-related, .doc-toc { min-width: 0; padding: 1rem; border: 1px solid #dce2ed; border-radius: .75rem; background: #fff; }
+    .doc-toc summary { cursor: pointer; font-size: .95rem; font-weight: 700; }
+    .doc-toc ul { display: grid; gap: .15rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+    .doc-toc a { display: block; border-radius: .35rem; padding: .35rem .45rem; color: #415577; font-size: .84rem; line-height: 1.45; overflow-wrap: anywhere; text-decoration: none; }
+    .doc-toc a:hover { background: #edf2ff; text-decoration: underline; }
+    .doc-toc .toc-h3 { padding-inline-start: .75rem; }
+    .doc-toc .toc-h4 { padding-inline-start: 1.5rem; }
+    .doc-related h2 { margin: 0 0 .75rem; font-size: .95rem; }
+    .doc-related ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+    .doc-related-entry { display: flex; align-items: start; gap: .45rem; padding: .55rem; border-radius: .45rem; font-size: .84rem; line-height: 1.45; overflow-wrap: anywhere; text-decoration: none; }
+    a.doc-related-entry:hover { background: #f5f7fb; text-decoration: underline; }
+    .doc-related-entry[aria-current="page"] { color: #293a62; background: #edf2ff; font-weight: 650; }
+    @media (max-width: 760px) {
+      .doc-grid.has-sidebar { grid-template-columns: minmax(0, 1fr); }
+      .doc-grid.has-sidebar .document, .doc-sidebar { grid-column: auto; grid-row: auto; }
+      .doc-sidebar { position: static; max-height: none; overflow: visible; }
+    }
+    {% endunless %}
     {% if page.homepage %}
     :root { color: #18233b; background: #f6f8fc; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
     * { box-sizing: border-box; }
@@ -94,25 +142,92 @@
     {% endif %}
   </style>
 </head>
-<body>
-  {% if page.prototype_key or page.publish_guide %}
-  <nav aria-label="文档导航">
-    <a href="{{ '/' | relative_url }}">← 原型与文档中心</a>
-    {% if page.prototype_key %}
+<body{% unless page.homepage %} class="doc-shell"{% endunless %}>
+  {% if page.homepage %}
+  <main>{{ content }}</main>
+  {% else %}
+  {% if page.prototype_key %}
     {% assign entry = site.data.registry.items | where: 'key', page.prototype_key | first %}
+    {% assign project_docs = site.pages | where: 'prototype_key', page.prototype_key %}
+    {% assign prds = project_docs | where: 'doc_type', 'prd' %}
+    {% assign apis = project_docs | where: 'doc_type', 'api' %}
+    {% assign related = prds | concat: apis %}
+  {% endif %}
+  <nav class="doc-bar" aria-label="文档导航">
+    <a class="doc-home" href="{{ '/' | relative_url }}">← 返回原型管理平台</a>
     {% if entry %}
-    {% assign prototype_dir = entry.prototype_dir | default: entry.key %}
-    {% assign prototype_path = prototype_dir | prepend: '/' | append: '/' | append: entry.prototype_anchor %}
-    <a href="{{ prototype_path | relative_url | escape }}">查看对应原型</a>
-    {% endif %}
+      {% assign prototype_dir = entry.prototype_dir | default: entry.key %}
+      {% assign prototype_path = prototype_dir | prepend: '/' | append: '/' | append: entry.prototype_anchor %}
+      <a class="doc-prototype" href="{{ prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型（在新标签页打开）">打开原型 <span aria-hidden="true">↗</span></a>
     {% endif %}
   </nav>
-  <main class="document">
-    <h1>{{ page.title | escape }}</h1>
-    {{ content }}
-  </main>
-  {% else %}
-  <main>{{ content }}</main>
+  <div class="doc-grid{% if related.size > 1 %} has-sidebar{% endif %}">
+    <aside class="doc-sidebar" aria-label="文档侧栏"{% unless related.size > 1 %} hidden{% endunless %}>
+      <details class="doc-toc" hidden>
+        <summary>本文目录</summary>
+        <nav aria-label="本文目录"><ul></ul></nav>
+      </details>
+      {% if related.size > 1 %}
+      <section class="doc-related" aria-labelledby="doc-related-title">
+        <h2 id="doc-related-title">相关文档</h2>
+        <ul>
+          {% for doc in related %}
+          <li>
+            {% if doc.url == page.url %}
+              <span class="doc-related-entry" aria-current="page"><span class="doc-kind doc-kind-{{ doc.doc_type }}">{{ doc.doc_type | upcase }}</span>{{ doc.title | escape }}</span>
+            {% else %}
+              <a class="doc-related-entry" href="{{ doc.url | relative_url | escape }}"><span class="doc-kind doc-kind-{{ doc.doc_type }}">{{ doc.doc_type | upcase }}</span>{{ doc.title | escape }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </aside>
+    <main class="document">
+      <header class="doc-header">
+        {% if page.doc_type or entry %}
+        <div class="doc-meta">
+          {% if page.doc_type %}<span class="doc-kind doc-kind-{{ page.doc_type | escape }}">{{ page.doc_type | upcase }} 文档</span>{% endif %}
+          {% if entry %}<span>{{ entry.title | escape }}</span>{% endif %}
+        </div>
+        {% endif %}
+        <h1>{{ page.title | escape }}</h1>
+      </header>
+      <div class="doc-content">{{ content }}</div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const toc = document.querySelector(".doc-toc");
+      const list = toc.querySelector("ul");
+      let sequence = 0;
+
+      for (const heading of document.querySelectorAll(".doc-content :is(h1, h2, h3, h4)")) {
+        const title = heading.textContent.trim();
+        if (!title) continue;
+        if (!heading.id) {
+          let id;
+          do { id = "doc-section-" + (++sequence); } while (document.getElementById(id));
+          heading.id = id;
+        }
+
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        item.className = "toc-" + heading.localName;
+        link.href = "#" + encodeURIComponent(heading.id);
+        link.textContent = title;
+        item.append(link);
+        list.append(item);
+      }
+
+      if (!list.children.length) return;
+      toc.open = !window.matchMedia("(max-width: 760px)").matches;
+      toc.hidden = false;
+      toc.closest(".doc-sidebar").hidden = false;
+      toc.closest(".doc-grid").classList.add("has-sidebar");
+    })();
+  </script>
   {% endif %}
 </body>
 </html>
