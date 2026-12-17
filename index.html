@@ -31,7 +31,14 @@ homepage: true
     <div class="grid">
       {% for entry in site.data.registry.items %}
       {% assign prototype_dir = entry.prototype_dir | default: entry.key %}
-      {% assign prototype_path = prototype_dir | prepend: '/' | append: '/' | append: entry.prototype_anchor %}
+      {% assign prototype_prefix = prototype_dir | prepend: '/' | append: '/' %}
+      {% assign prototype_path = prototype_prefix | append: entry.prototype_anchor %}
+      {% assign prefix_length = prototype_prefix | size %}
+      {% assign prototype_files = '' | split: ',' %}
+      {% for file in site.static_files %}
+        {% assign file_prefix = file.path | slice: 0, prefix_length %}
+        {% if file_prefix == prototype_prefix %}{% assign prototype_files = prototype_files | push: file.path %}{% endif %}
+      {% endfor %}
       {% assign project_docs = site.pages | where: 'prototype_key', entry.key %}
       {% assign prds = project_docs | where: 'doc_type', 'prd' %}
       {% assign apis = project_docs | where: 'doc_type', 'api' %}
@@ -50,9 +57,19 @@ homepage: true
         <h3>{{ entry.title | escape }}</h3>
         <p>{{ entry.description | escape }}</p>
         <div class="card-actions">
-          <a class="action action-primary" href="{{ prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型：{{ entry.title | escape }}（在新标签页打开）">
-            <span class="action-icon" aria-hidden="true">↗</span><span>打开原型</span>
-          </a>
+          <div class="action-group">
+            <div class="prototype-actions">
+            <a class="action action-primary" href="{{ prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型：{{ entry.title | escape }}（在新标签页打开）">
+              <span class="action-icon" aria-hidden="true">↗</span><span>打开原型</span>
+            </a>
+            {% if prototype_files.size > 0 %}
+              <button type="button" class="action action-download doc-download" title="下载原型 ZIP" aria-label="下载原型 ZIP：{{ entry.title | escape }}" data-prototype-files="{{ prototype_files | jsonify | escape }}" data-prototype-prefix="{{ prototype_prefix | escape }}" data-site-base="{{ site.baseurl | escape }}" data-zip-library="{{ '/assets/hub-downloads/fflate-0.8.3.min.js' | relative_url | escape }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg></button>
+            {% else %}
+              <button type="button" class="action action-download" disabled title="暂无原型文件" aria-label="暂无原型文件"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg></button>
+            {% endif %}
+            </div>
+            <span class="doc-download-status" role="status" hidden></span>
+          </div>
           <div class="action-group">
             {% if prds.size > 0 %}
               {% for doc in prds %}

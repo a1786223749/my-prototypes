@@ -21,10 +21,16 @@
     {% unless page.homepage %}
     .doc-shell { max-width: 75rem; padding: clamp(1rem, 3.5vw, 3rem); }
     .doc-bar { align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
-    .doc-home, .doc-prototype { font-size: .875rem; font-weight: 650; text-decoration: none; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .doc-home, .doc-prototype, .doc-download { font-size: .875rem; font-weight: 650; text-decoration: none; }
     .doc-home:hover { text-decoration: underline; }
     .doc-prototype { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem .85rem; color: #31518d; background: #edf3ff; border: 1px solid #c9d8f1; border-radius: .55rem; }
     .doc-prototype:hover { background: #e1ecff; }
+    .doc-download { padding: .55rem .85rem; font-family: inherit; line-height: inherit; color: #415577; background: #fff; border: 1px solid #dce2ed; border-radius: .55rem; cursor: pointer; }
+    .doc-download:hover { background: #edf2ff; }
+    .doc-download:disabled { cursor: wait; opacity: .65; }
+    .doc-download:focus-visible { outline: 2px solid #174cb4; outline-offset: 4px; }
+    .doc-download-status { margin: -.65rem 0 1rem; font-size: .85rem; color: #526079; }
     .doc-grid { display: grid; gap: 1rem; align-items: start; }
     .doc-grid.has-sidebar { grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); }
     .doc-grid.has-sidebar .document { grid-column: 1; grid-row: 1; }
@@ -112,6 +118,14 @@
     a.action:hover { background: #f5f7fb; border-color: #aab7cc; }
     .action-primary { align-self: start; color: #31518d; background: #edf3ff; border-color: #c9d8f1; }
     a.action-primary:hover { color: #244477; background: #e3edff; border-color: #afc4e8; }
+    .prototype-actions { display: flex; gap: 4px; min-width: 0; align-items: stretch; }
+    .prototype-actions .action-primary { flex: 1; align-self: stretch; }
+    .action-download { flex: 0 0 38px; justify-content: center; min-width: 38px; padding: 8px; font-family: inherit; color: #31518d; background: #f7f9ff; border-color: #c9d8f1; cursor: pointer; }
+    .action-download svg { width: 18px; height: 18px; }
+    .action-download:hover:enabled { background: #e3edff; border-color: #afc4e8; }
+    .action-download:disabled { color: #8290a4; background: #f5f7fa; border-color: #e2e7ef; cursor: default; }
+    .action-download:focus-visible { outline: 2px solid #174cb4; outline-offset: 3px; }
+    .card .doc-download-status { color: #a63838; font-size: 11px; line-height: 1.4; }
     .action-prd { color: #543594; background: #f0e8ff; border-color: #c5acef; }
     a.action-prd:hover { background: #e8d9ff; border-color: #aa87e2; }
     .action-api { color: #125f54; background: #ddf6ef; border-color: #9bcebf; }
@@ -137,6 +151,7 @@
     }
     @media (max-width: 440px) {
       .action { flex-direction: column; align-items: flex-start; min-height: 76px; }
+      .action-download { align-items: center; }
     }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
     {% endif %}
@@ -145,6 +160,7 @@
 <body{% unless page.homepage %} class="doc-shell"{% endunless %}>
   {% if page.homepage %}
   <main>{{ content }}</main>
+  <script defer src="{{ '/assets/hub-downloads/downloads.js' | relative_url | escape }}"></script>
   {% else %}
   {% if page.prototype_key %}
     {% assign entry = site.data.registry.items | where: 'key', page.prototype_key | first %}
@@ -155,12 +171,31 @@
   {% endif %}
   <nav class="doc-bar" aria-label="文档导航">
     <a class="doc-home" href="{{ '/' | relative_url }}">← 返回原型管理平台</a>
-    {% if entry %}
-      {% assign prototype_dir = entry.prototype_dir | default: entry.key %}
-      {% assign prototype_path = prototype_dir | prepend: '/' | append: '/' | append: entry.prototype_anchor %}
-      <a class="doc-prototype" href="{{ prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型（在新标签页打开）">打开原型 <span aria-hidden="true">↗</span></a>
-    {% endif %}
+    <div class="doc-actions">
+      {% if entry %}
+        {% assign prototype_dir = entry.prototype_dir | default: entry.key %}
+        {% assign prototype_prefix = prototype_dir | prepend: '/' | append: '/' %}
+        {% assign prototype_path = prototype_prefix | append: entry.prototype_anchor %}
+        <a class="doc-prototype" href="{{ prototype_path | relative_url | escape }}" target="_blank" rel="noopener" aria-label="打开原型（在新标签页打开）">打开原型 <span aria-hidden="true">↗</span></a>
+        {% assign prefix_length = prototype_prefix | size %}
+        {% assign prototype_files = '' | split: ',' %}
+        {% for file in site.static_files %}
+          {% assign file_prefix = file.path | slice: 0, prefix_length %}
+          {% if file_prefix == prototype_prefix %}
+            {% assign prototype_files = prototype_files | push: file.path %}
+          {% endif %}
+        {% endfor %}
+        {% if prototype_files.size > 0 %}
+          <button type="button" class="doc-download" data-prototype-files="{{ prototype_files | jsonify | escape }}" data-prototype-prefix="{{ prototype_prefix | escape }}" data-site-base="{{ site.baseurl | escape }}" data-zip-library="{{ '/assets/hub-downloads/fflate-0.8.3.min.js' | relative_url | escape }}">下载原型 ZIP</button>
+        {% endif %}
+      {% endif %}
+      {% if page.doc_type %}
+        {% assign doc_revision = site.github.build_revision | default: 'gh-pages' %}
+        <button type="button" class="doc-download" data-doc-source="{{ page.path | escape }}" data-doc-revision="{{ doc_revision | escape }}">下载 {{ page.doc_type | upcase }}（.md）</button>
+      {% endif %}
+    </div>
   </nav>
+  <p class="doc-download-status" role="status" hidden></p>
   <div class="doc-grid{% if related.size > 1 %} has-sidebar{% endif %}">
     <aside class="doc-sidebar" aria-label="文档侧栏"{% unless related.size > 1 %} hidden{% endunless %}>
       <details class="doc-toc" hidden>
@@ -228,6 +263,9 @@
       toc.closest(".doc-grid").classList.add("has-sidebar");
     })();
   </script>
+  {% if entry or page.doc_type %}
+    <script defer src="{{ '/assets/hub-downloads/downloads.js' | relative_url | escape }}"></script>
+  {% endif %}
   {% endif %}
 </body>
 </html>
